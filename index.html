@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidewing Interactive — Craterfall</title>
+  <meta name="description" content="Sidewing Interactive — Independent game studio behind Craterfall, a 1,000-level 2D artillery tank action game for Android and PC." />
+  <link rel="icon" type="image/png" href="assets/sidewing-icon.png" />
+  <style>
+    :root {
+      --red: #ea2e44;
+      --orange: #ff6b2b;
+      --amber: #ffa01a;
+      --bg: #0c0f17;
+      --surface: #141926;
+      --surface-2: #1c2335;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f5f7fb;
+      --muted: #a6b2c9;
+      --grad: linear-gradient(135deg, var(--red), var(--orange), var(--amber));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 6%;
+      background: rgba(12, 15, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: 1px;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; background: #fff; padding: 4px; }
+    .brand span { font-size: 1.05rem; }
+    .brand small { display: block; font-size: 0.65rem; letter-spacing: 3px; color: var(--orange); font-weight: 700; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    /* STUDIO BANNER HERO */
+    .studio-banner-wrap {
+      width: 100%; background: #f8f9fb;
+      border-bottom: 4px solid var(--orange);
+      display: flex; justify-content: center;
+    }
+    .studio-banner-wrap img {
+      width: 100%; max-width: 1360px; max-height: 460px; object-fit: cover; display: block;
+    }
+
+    /* CONTAINER */
+    .container { max-width: 1180px; margin: 0 auto; padding: 64px 24px; }
+    .section-tag {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 107, 43, 0.14); border: 1px solid rgba(255, 107, 43, 0.40);
+      color: var(--amber); font-size: 0.8rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1, h2 { font-weight: 900; letter-spacing: 0.4px; }
+    h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 720px; }
+
+    /* FEATURED GAME: CRATERFALL CLEAN HERO */
+    .game-hero {
+      position: relative;
+      border-radius: 26px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      margin-top: 28px;
+    }
+    .game-hero-art {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+    }
+    .game-hero-art img.bg {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .game-hero-art::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(12,15,23,0.12) 0%, rgba(12,15,23,0.18) 55%, rgba(12,15,23,0.92) 100%);
+    }
+    .game-hero-overlay {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      padding: 28px 36px 32px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;
+    }
+    .game-logo { height: clamp(68px, 10vw, 118px); width: auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.65)); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 26px; border-radius: 14px; font-weight: 800; text-decoration: none;
+      font-size: 0.98rem; letter-spacing: 0.5px; transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--grad); color: #fff;
+      box-shadow: 0 10px 28px rgba(234, 46, 68, 0.42);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px; margin-top: 28px;
+    }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+    }
+    .feature-num {
+      font-size: 2rem; font-weight: 900;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .feature-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .feature-card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* GALLERY */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px; margin-top: 28px;
+    }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; cursor: pointer; transition: transform 0.18s, border-color 0.18s;
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: rgba(255, 107, 43, 0.55); }
+    .shot-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .shot-caption { padding: 12px 16px; font-weight: 700; font-size: 0.92rem; color: var(--muted); }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 24px;
+      background: rgba(6, 8, 14, 0.92); backdrop-filter: blur(8px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,0.75); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border); background: #090b12;
+      padding: 40px 6%; margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .footer-links a:hover { color: var(--amber); }
+    .copyright { color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 680px) {
+      .nav-links a.hide-sm { display: none; }
+      .game-hero-overlay { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="brand">
+      <img src="assets/sidewing-icon.png" alt="Sidewing Interactive Logo" />
+      <div>
+        <span>SIDEWING</span>
+        <small>INTERACTIVE</small>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#craterfall" class="hide-sm">Craterfall</a>
+      <a href="#gallery" class="hide-sm">Screenshots</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- STUDIO BANNER -->
+  <header class="studio-banner-wrap">
+    <img src="assets/sidewing-banner.jpg" alt="Sidewing Interactive Banner" />
+  </header>
+
+  <!-- FEATURED GAME: CRATERFALL -->
+  <main class="container" id="craterfall">
+    <span class="section-tag">Featured Release • Android &amp; PC</span>
+    <h2>Craterfall</h2>
+    <p class="lead">
+      Command 25 iconic cartoon-styled artillery tanks across 1,000 destructible battlefields.
+      Master realistic gravity and wind, dodge enemy air strikes, and unlock colossal siege weapons
+      from nimble recon buggies to the legendary Gustav 800mm railway gun and Big Bertha 420mm howitzer.
+    </p>
+
+    <div class="game-hero">
+      <div class="game-hero-art">
+        <img class="bg" src="assets/craterfall-hero-clean.png" alt="Craterfall Hero Tank Artwork" />
+        <div class="game-hero-overlay">
+          <img class="game-logo" src="assets/craterfall-logo.png" alt="Craterfall Logo" />
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Coming to Google Play</a>
+            <a class="btn btn-outline" href="#gallery">View Gameplay</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-num">1,000</div>
+        <h3>Campaign Levels</h3>
+        <p>Hand-balanced artillery stages spanning 20 sectors, boss encounters, and dynamic wind &amp; weather.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">25</div>
+        <h3>Unique Tanks &amp; Siege Guns</h3>
+        <p>Unlock scout buggies, hover railguns, dreadnoughts, Gustav 800mm, and Big Bertha 420mm.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">24</div>
+        <h3>Parallax Worlds</h3>
+        <p>Vibrant multi-layer cartoon backgrounds with drifting clouds, destructible hills, and living skies.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">100%</div>
+        <h3>Offline Action</h3>
+        <p>Play anywhere on Android or Windows PC with crisp touch slingshot and keyboard controls.</p>
+      </div>
+    </div>
+
+    <!-- CLEAN MENU-FREE GAMEPLAY GALLERY -->
+    <section id="gallery" style="margin-top: 72px;">
+      <span class="section-tag">In-Game Capture</span>
+      <h2>Clean Gameplay Screenshots</h2>
+      <p class="lead">Direct in-engine captures from Craterfall without UI overlays.</p>
+
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="openLightbox('assets/craterfall-hero-clean.png')">
+          <img src="assets/craterfall-hero-clean.png" alt="Craterfall Tank Key Art" />
+          <div class="shot-caption">Craterfall — Vanguard Tank Key Art</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/shot-1-countryside.png')">
+          <img src="assets/shot-1-countryside.png" alt="Craterfall Countryside Valley" />
+          <div class="shot-caption">Countryside Valley — Daylight Artillery Battle</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/shot-2-dunes.png')">
+          <img src="assets/shot-2-dunes.png" alt="Craterfall Sunlit Dunes" />
+          <div class="shot-caption">Sunlit Dunes — Alpine &amp; Desert Hills</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/shot-3-winter.png')">
+          <img src="assets/shot-3-winter.png" alt="Craterfall Winter Summit" />
+          <div class="shot-caption">Winter Summit — Snow &amp; Parallax Skies</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/shot-4-canyon.png')">
+          <img src="assets/shot-4-canyon.png" alt="Craterfall Redrock Canyon" />
+          <div class="shot-caption">Redrock Canyon — Sunset Battlefield</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top: 72px;">
+      <span class="section-tag">Support &amp; Inquiries</span>
+      <h2>Contact Sidewing Interactive</h2>
+      <p class="lead">
+        Questions, feedback, or support requests for Craterfall? Reach out anytime at
+        <a href="mailto:sidewinginteractive@gmail.com" style="color:#ffa01a;font-weight:800;text-decoration:none;">sidewinginteractive@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="brand">
+        <img src="assets/sidewing-icon.png" alt="Sidewing Interactive" />
+        <div>
+          <span>SIDEWING INTERACTIVE</span>
+          <div class="copyright">&copy; 2026 Sidewing Interactive. All rights reserved.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+        <a href="#craterfall">Craterfall</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+  </script>
+</body>
+</html>
